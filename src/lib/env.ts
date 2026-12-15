@@ -28,3 +28,9 @@ export function serverEnv() {
     SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
   });
 }
+
+/** Claude API key for Writing feedback. Null until it is configured on the server. */
+export function anthropicApiKey(): string | null {
+  const key = process.env.ANTHROPIC_API_KEY?.trim();
+  return key && key.length >= 20 ? key : null;
+}
