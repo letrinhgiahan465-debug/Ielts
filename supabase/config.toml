@@ -1,0 +1,8 @@
+# Minimal Supabase CLI config. Used by `supabase db push`.
+# Run `supabase link --project-ref <your-ref>` first; nothing here holds secrets.
+project_id = "shino-ielts"
+
+[db.seed]
+# No content seed yet: IELTS practice content is added through the admin area
+# once it exists. Fake learner progress is never seeded.
+enabled = false

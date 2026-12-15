@@ -1,0 +1,243 @@
+/*
+ * Shino IELTS design tokens (Shino family look, Serenity-blue primary).
+ *
+ * Two layers:
+ *   1. Raw CSS variables (--bg, --ink, --pink ...) switch between light and
+ *      "night pastel" dark mode. Components never use hex values directly.
+ *   2. Tailwind @theme maps those variables to utilities (bg-bg, text-ink,
+ *      bg-pink, rounded-card, shadow-sticker, font-ipa ...).
+ *
+ * Contrast of every text/background pair is checked in tests/tokens.test.ts.
+ * Keep src/lib/design-tokens.ts in sync when changing a value here.
+ */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Brand colours follow the Pantone pair Rose Quartz (13-1520, about #F7CAC9)
+ * and Serenity (15-3919, about #92A8D1). Pantone publishes no official hex
+ * values; these are the commonly used screen equivalents. They are used as
+ * fills and decoration; text uses darker shades of the same hues so it stays
+ * readable (WCAG AA).
+ */
+:root {
+  /* Surfaces: white with a whisper of Serenity */
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-sunken: #eef2f9;
+  --line: #dfe5f0;
+  --line-strong: #c5cfe2;
+
+  /* Text */
+  --ink: #3f3c4a;
+  --ink-muted: #625e6e;
+  --ink-inverse: #ffffff;
+
+  /* Brand pastels (fills, never text) */
+  --rose-quartz: #f7cac9;
+  --serenity: #92a8d1;
+  --pink: #fbe0df; /* Rose Quartz tint for large areas */
+  --sky: #e1e8f5; /* Serenity tint for large areas */
+  --mint: #e2f0df;
+  --butter: #fff0d8;
+
+  /* Strong accents (text on pastel, icons, actions) */
+  --rose: #a5435a;
+  --rose-hover: #8c3649;
+  --blue: #3f5b91;
+  --blue-hover: #33497a;
+  --leaf: #2d7149;
+  --honey: #8a5a08;
+
+  /* Primary action: Serenity blue on the IELTS site */
+  --accent: var(--blue);
+  --accent-hover: var(--blue-hover);
+  --on-accent: #ffffff;
+
+  /* Feedback */
+  --success: var(--leaf);
+  --success-bg: var(--mint);
+  --danger: #b4322a;
+  --danger-bg: #fde3df;
+  --warning: var(--honey);
+  --warning-bg: var(--butter);
+  --info: var(--blue);
+  --info-bg: var(--sky);
+
+  --focus: #3f5b91;
+
+  /* Elevation: a soft "sticker" shadow, never big blurry glows */
+  --shadow-color: 75 70 85;
+}
+
+.dark {
+  /* Night pastel: Serenity at dusk, Rose Quartz as the lamp light */
+  --bg: #1b1a26;
+  --surface: #262535;
+  --surface-sunken: #21202e;
+  --line: #3a3850;
+  --line-strong: #504d6a;
+
+  --ink: #f2eef6;
+  --ink-muted: #c3bdcf;
+  --ink-inverse: #2a1620;
+
+  --rose-quartz: #f7cac9;
+  --serenity: #92a8d1;
+  --pink: #47293a;
+  --sky: #26314d;
+  --mint: #22392b;
+  --butter: #433420;
+
+  --rose: #f7b5bf;
+  --rose-hover: #fbcdd4;
+  --blue: #aec2ea;
+  --blue-hover: #c9d7f2;
+  --leaf: #93d6ab;
+  --honey: #f1cb86;
+
+  --on-accent: #2a1620;
+
+  --danger: #ff9f95;
+  --danger-bg: #4a2523;
+
+  --focus: #aec2ea;
+  --shadow-color: 0 0 0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--surface-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-inverse: var(--ink-inverse);
+  --color-rose-quartz: var(--rose-quartz);
+  --color-serenity: var(--serenity);
+  --color-pink: var(--pink);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-butter: var(--butter);
+  --color-rose: var(--rose);
+  --color-leaf: var(--leaf);
+  --color-blue: var(--blue);
+  --color-honey: var(--honey);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-blue-hover: var(--blue-hover);
+  --color-focus: var(--focus);
+
+  /* Typography: next/font sets the --font-* variables in app/layout.tsx */
+  --font-heading: var(--font-nunito), "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-body: var(--font-nunito-sans), "Nunito Sans", system-ui, sans-serif;
+  /* IPA needs a font with full phonetic coverage (ə ʃ ʒ θ ð ŋ ˈ ˌ ː) */
+  --font-ipa: var(--font-noto), "Noto Sans", "Charis SIL", "Doulos SIL", system-ui, sans-serif;
+
+  /* Radii */
+  --radius-chip: 10px;
+  --radius-control: 14px;
+  --radius-card: 22px;
+  --radius-panel: 30px;
+
+  /* Shadows */
+  --shadow-sticker: 0 1px 0 rgb(var(--shadow-color) / 0.06), 0 6px 18px -10px rgb(var(--shadow-color) / 0.35);
+  --shadow-lift: 0 2px 0 rgb(var(--shadow-color) / 0.06), 0 14px 30px -14px rgb(var(--shadow-color) / 0.4);
+  --shadow-press: inset 0 -3px 0 rgb(0 0 0 / 0.18);
+
+  /* Motion */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-bob: bob 3.2s ease-in-out infinite;
+  --animate-pop: pop 420ms var(--ease-bounce) both;
+  --animate-shake: shake 420ms ease-in-out both;
+  --animate-twinkle: twinkle 1.6s ease-in-out infinite;
+}
+
+/*
+ * Breakpoints are Tailwind defaults, used with this meaning:
+ *   base  < 640px  phone: top bar + bottom tab bar
+ *   sm    >= 640px large phone / small tablet
+ *   md    >= 768px tablet: icon rail navigation
+ *   lg    >= 1024px desktop: full sidebar with labels
+ *   xl    >= 1280px wide desktop: right-hand context column
+ */
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .ipa {
+    font-family: var(--font-ipa);
+    letter-spacing: 0.01em;
+    font-feature-settings: normal;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection { background: var(--sky); color: var(--ink); }
+  button, [role="button"], a, label, select { -webkit-tap-highlight-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Decorative dotted paper used behind hero areas */
+.bg-paper {
+  background-image: radial-gradient(color-mix(in srgb, var(--line-strong) 55%, transparent) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+}
