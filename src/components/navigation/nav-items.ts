@@ -1,4 +1,4 @@
-import { BarChart3, BookOpenText, Home, Shield, UserRound, type LucideIcon } from "lucide-react";
+import { BarChart3, BookOpenText, Gem, Home, Shield, UserRound, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   href: string;
@@ -16,6 +16,7 @@ export interface NavItem {
 export const learnerNav: NavItem[] = [
   { href: "/dashboard", label: "Home", icon: Home, mobile: true },
   { href: "/reading", label: "Reading", icon: BookOpenText, mobile: true },
+  { href: "/vocabulary", label: "Vocabulary", icon: Gem, mobile: true },
   { href: "/progress", label: "Progress", icon: BarChart3, mobile: true },
   { href: "/profile", label: "Profile", icon: UserRound, mobile: true },
 ];
