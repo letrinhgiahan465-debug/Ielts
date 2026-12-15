@@ -8,7 +8,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Mascot } from "@/components/mascot/mascot";
+import { OFFICIAL_PRACTICE_LINKS } from "@/content/reading/official-practice";
 import { ESTIMATE_NOTE, SOURCE_LABEL, minutes } from "./labels";
+import { OfficialPractice } from "./official-practice";
 
 interface ReadingListProps {
   tests: TestListItem[];
@@ -58,6 +60,8 @@ export function ReadingList({ tests, history, timeZone }: ReadingListProps) {
           ))}
         </ul>
       )}
+
+      <OfficialPractice links={OFFICIAL_PRACTICE_LINKS} />
 
       <section aria-labelledby="reading-history">
         <h2 id="reading-history" className="font-heading text-xl font-black">Your results</h2>
