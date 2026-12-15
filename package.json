@@ -12,9 +12,11 @@
     "test:db": "bash supabase/tests/run.sh",
     "test:pglite": "vitest run --project db",
     "reading:build": "tsx scripts/build-reading-seed.ts",
-    "vocabulary:build": "tsx scripts/build-vocabulary-seed.ts"
+    "vocabulary:build": "tsx scripts/build-vocabulary-seed.ts",
+    "writing:build": "tsx scripts/build-writing-seed.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "class-variance-authority": "^0.7.1",

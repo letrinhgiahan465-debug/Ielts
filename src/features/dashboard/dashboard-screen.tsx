@@ -25,7 +25,7 @@ export interface DashboardData {
 const PRACTICE: { id: string; title: string; text: string; icon: LucideIcon; tone: CardTone; iconClass: string; href?: string }[] = [
   { id: "listening", title: "Listening", text: "Four parts, 40 questions, 30 minutes. Scored instantly.", icon: Headphones, tone: "sky", iconClass: "text-blue" },
   { id: "reading", title: "Reading", text: "Academic passages in the IELTS format, timed and marked instantly with explanations.", icon: BookOpenText, tone: "mint", iconClass: "text-leaf", href: "/reading" },
-  { id: "writing", title: "Writing", text: "Task 1 and Task 2 with AI feedback on the four public criteria.", icon: PenLine, tone: "butter", iconClass: "text-honey" },
+  { id: "writing", title: "Writing", text: "Task 1 and Task 2 with AI feedback on the four public criteria.", icon: PenLine, tone: "butter", iconClass: "text-honey", href: "/writing" },
   { id: "speaking", title: "Speaking", text: "Parts 1 to 3 with a transcript, AI feedback and pronunciation scores.", icon: Mic, tone: "pink", iconClass: "text-rose" },
   { id: "ipa", title: "IPA pronunciation", text: "All 44 English sounds, minimal pairs, word stress and common slips for Vietnamese speakers.", icon: AudioLines, tone: "sky", iconClass: "text-blue", href: "/pronunciation" },
   { id: "vocabulary", title: "Vocabulary", text: "Academic words with IPA and Vietnamese meanings, reviewed with spaced repetition.", icon: Gem, tone: "mint", iconClass: "text-leaf", href: "/vocabulary" },
