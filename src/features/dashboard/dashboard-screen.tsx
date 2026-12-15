@@ -28,7 +28,7 @@ const PRACTICE: { id: string; title: string; text: string; icon: LucideIcon; ton
   { id: "writing", title: "Writing", text: "Task 1 and Task 2 with AI feedback on the four public criteria.", icon: PenLine, tone: "butter", iconClass: "text-honey" },
   { id: "speaking", title: "Speaking", text: "Parts 1 to 3 with a transcript, AI feedback and pronunciation scores.", icon: Mic, tone: "pink", iconClass: "text-rose" },
   { id: "ipa", title: "IPA pronunciation", text: "All 44 English sounds, minimal pairs, word stress and common slips for Vietnamese speakers.", icon: AudioLines, tone: "sky", iconClass: "text-blue" },
-  { id: "vocabulary", title: "Vocabulary", text: "Academic words with IPA and Vietnamese meanings, reviewed with spaced repetition.", icon: Gem, tone: "mint", iconClass: "text-leaf" },
+  { id: "vocabulary", title: "Vocabulary", text: "Academic words with IPA and Vietnamese meanings, reviewed with spaced repetition.", icon: Gem, tone: "mint", iconClass: "text-leaf", href: "/vocabulary" },
 ];
 
 export function DashboardScreen({ learner, missions, week, calendar, calendarTodayIndex }: DashboardData) {

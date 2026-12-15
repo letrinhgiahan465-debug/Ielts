@@ -11,7 +11,8 @@
     "test": "vitest run --project unit",
     "test:db": "bash supabase/tests/run.sh",
     "test:pglite": "vitest run --project db",
-    "reading:build": "tsx scripts/build-reading-seed.ts"
+    "reading:build": "tsx scripts/build-reading-seed.ts",
+    "vocabulary:build": "tsx scripts/build-vocabulary-seed.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
