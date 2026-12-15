@@ -1,4 +1,4 @@
-import { BarChart3, Home, Shield, UserRound, type LucideIcon } from "lucide-react";
+import { BarChart3, BookOpenText, Home, Shield, UserRound, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   href: string;
@@ -10,11 +10,12 @@ export interface NavItem {
 
 /**
  * Single source of truth for learner navigation across all breakpoints.
- * Listening, Reading, Writing, Speaking, IPA and Vocabulary join this list
+ * Listening, Writing, Speaking, IPA and Vocabulary join this list
  * when their pages ship; nothing links to a page that does not exist yet.
  */
 export const learnerNav: NavItem[] = [
   { href: "/dashboard", label: "Home", icon: Home, mobile: true },
+  { href: "/reading", label: "Reading", icon: BookOpenText, mobile: true },
   { href: "/progress", label: "Progress", icon: BarChart3, mobile: true },
   { href: "/profile", label: "Profile", icon: UserRound, mobile: true },
 ];
