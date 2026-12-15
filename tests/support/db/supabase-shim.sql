@@ -31,10 +31,12 @@ create or replace function auth.role() returns text language sql stable as $$
 $$;
 grant usage on schema auth to anon, authenticated, service_role;
 grant usage on schema public to anon, authenticated, service_role;
--- Same broad defaults as a real Supabase project, so each migration's own revokes are what gets tested.
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+-- Same defaults as a new Supabase project (Dec 2026): the API roles get no
+-- table, function or sequence privileges automatically, and PUBLIC loses
+-- EXECUTE on new functions. Every privilege the app needs must come from
+-- the migrations themselves, so missing grants fail here, not in production.
+alter default privileges in schema public grant references, trigger, truncate on tables to anon, authenticated, service_role;
+alter default privileges in schema public revoke execute on functions from public;
 grant execute on function auth.uid(), auth.role() to anon, authenticated, service_role;
 
 -- Schemas Supabase provides that other modules' migrations use.
