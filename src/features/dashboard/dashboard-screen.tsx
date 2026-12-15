@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AudioLines, BookOpenText, CalendarClock, CalendarDays, Check, Gem, Headphones, Mic, PenLine, Swords, Target, type LucideIcon } from "lucide-react";
 import type { DailyMission, LearnerSummary } from "@/types/domain";
 import { MascotSays } from "@/components/mascot/mascot-says";
@@ -18,12 +19,12 @@ export interface DashboardData {
 }
 
 /**
- * The practice areas of the site. None has published content yet, so each
- * card says so instead of linking to an empty page.
+ * The practice areas of the site. Areas with published content link to their
+ * page (href); the others say so instead of linking to an empty page.
  */
-const PRACTICE: { id: string; title: string; text: string; icon: LucideIcon; tone: CardTone; iconClass: string }[] = [
+const PRACTICE: { id: string; title: string; text: string; icon: LucideIcon; tone: CardTone; iconClass: string; href?: string }[] = [
   { id: "listening", title: "Listening", text: "Four parts, 40 questions, 30 minutes. Scored instantly.", icon: Headphones, tone: "sky", iconClass: "text-blue" },
-  { id: "reading", title: "Reading", text: "Three Academic passages, 40 questions, 60 minutes. Scored instantly.", icon: BookOpenText, tone: "mint", iconClass: "text-leaf" },
+  { id: "reading", title: "Reading", text: "Academic passages in the IELTS format, timed and marked instantly with explanations.", icon: BookOpenText, tone: "mint", iconClass: "text-leaf", href: "/reading" },
   { id: "writing", title: "Writing", text: "Task 1 and Task 2 with AI feedback on the four public criteria.", icon: PenLine, tone: "butter", iconClass: "text-honey" },
   { id: "speaking", title: "Speaking", text: "Parts 1 to 3 with a transcript, AI feedback and pronunciation scores.", icon: Mic, tone: "pink", iconClass: "text-rose" },
   { id: "ipa", title: "IPA pronunciation", text: "All 44 English sounds, minimal pairs, word stress and common slips for Vietnamese speakers.", icon: AudioLines, tone: "sky", iconClass: "text-blue" },
@@ -93,16 +94,18 @@ export function DashboardScreen({ learner, missions, week, calendar, calendarTod
 
       <section aria-labelledby="practice-heading">
         <h2 id="practice-heading" className="font-heading text-xl font-black">Practice</h2>
-        <p className="mt-1 text-sm text-ink-muted">Each area opens as soon as its first original set is reviewed and published.</p>
+        <p className="mt-1 text-sm text-ink-muted">Each area opens as soon as its first original set is published.</p>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {PRACTICE.map((p) => (
             <li key={p.id} id={p.id}>
-              <Card tone={p.tone} className="h-full">
+              <Card tone={p.tone} interactive={Boolean(p.href)} className="relative h-full">
                 <div className="flex items-start justify-between gap-3">
                   <p.icon className={cn("size-7", p.iconClass)} aria-hidden="true" />
-                  <Badge tone="outline" className="bg-surface/70">Opening soon</Badge>
+                  {p.href ? <Badge tone="mint" className="bg-surface/70">Open</Badge> : <Badge tone="outline" className="bg-surface/70">Opening soon</Badge>}
                 </div>
-                <h3 className="mt-3 font-heading text-lg font-extrabold">{p.title}</h3>
+                <h3 className="mt-3 font-heading text-lg font-extrabold">
+                  {p.href ? <Link href={p.href} className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-focus">{p.title}</Link> : p.title}
+                </h3>
                 <p className="mt-1 text-sm text-ink">{p.text}</p>
               </Card>
             </li>

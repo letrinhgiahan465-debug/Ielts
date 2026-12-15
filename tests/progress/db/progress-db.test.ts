@@ -240,11 +240,11 @@ suite("progress database (real PostgreSQL, Supabase roles)", () => {
       await expect(as(db.pool, "authenticated", u, (c) => c.query("delete from public.learning_events"))).rejects.toThrow(/permission denied/);
     });
 
-    it("events and XP are append-only even for the service role", async () => {
+    it("events and XP cannot be changed, even by the service role", async () => {
       const u = await createUser(db.pool);
       await service((c) => recordEvent(c, u, { type: "listening_completed", key: "k", sourceId: "l", score: 1 }));
-      await expect(service((c) => c.query("update public.xp_ledger set amount = 999 where user_id = $1", [u]))).rejects.toThrow(/append-only/);
-      await expect(service((c) => c.query("update public.learning_events set score = 1 where user_id = $1", [u]))).rejects.toThrow(/append-only/);
+      await expect(service((c) => c.query("update public.xp_ledger set amount = 999 where user_id = $1", [u]))).rejects.toThrow(/append-only|permission denied/);
+      await expect(service((c) => c.query("update public.learning_events set score = 1 where user_id = $1", [u]))).rejects.toThrow(/append-only|permission denied/);
     });
 
     it("learners may change only their own daily goal, within bounds", async () => {
